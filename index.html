@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>İyi ki Doğdun!</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: warm, playful, a note from a best friend — loud colour, soft words.
+IDEA: a party poster with a real cake you blow out, then a card slides out of an envelope.
+PICTURE: big SVG layer cake with five candles; flames flicker until tapped.
+COLOUR and TYPE: sunny yellow ground, hot pink cake, teal accent; Baloo 2 + Nunito.
+LAYOUT: title, cake, hint stacked centrally; card section below fills the second screen.
+*/
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffd23f,#1d1633);
+  --ink:light-dark(#2a1630,#fff4d6);
+  --pink:light-dark(#ff4f8b,#ff5c95);
+  --pinkD:light-dark(#d93470,#d93d77);
+  --teal:light-dark(#00a99d,#2ad4c4);
+  --cream:light-dark(#fff8ea,#fff3dc);
+  --paper:light-dark(#fffdf7,#2a2148);
+  --soft:light-dark(#5b3a55,#d8c9ef)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px);max-width:1240px;margin:0 auto}
+.hero{display:grid;justify-items:center;text-align:center;gap:8px;padding-bottom:12px}
+h1{font:800 clamp(40px,8vw,84px)/1.02 "Baloo 2",system-ui,sans-serif;margin:0;text-wrap:balance}
+h1 .name{display:block;color:var(--pink)}
+.sub{margin:0;font-size:18px;color:var(--soft);max-width:34em}
+.cake{width:min(100%,600px);aspect-ratio:480/380;margin-top:4px}
+.cake svg{width:100%;height:100%;display:block;overflow:visible}
+.flame{cursor:pointer;transform-box:fill-box;transform-origin:50% 100%;animation:flick .9s ease-in-out infinite alternate}
+.flame:nth-of-type(2n){animation-duration:1.1s}
+.flame.out{animation:none;opacity:0;transition:opacity .35s}
+.smoke{opacity:0}
+.smoke.on{animation:smoke 1.4s ease-out forwards}
+@keyframes flick{from{transform:scale(1,1) rotate(-3deg)}to{transform:scale(.9,1.12) rotate(3deg)}}
+@keyframes smoke{0%{opacity:.7;transform:translateY(0)}100%{opacity:0;transform:translateY(-40px)}}
+.dog{opacity:0;pointer-events:none;transform:translateX(60px);transition:opacity .5s,transform .8s cubic-bezier(.2,1.5,.4,1);cursor:pointer}
+.dog:focus{outline:none}.dog:focus-visible .bubble rect{stroke:var(--teal)}
+.dog.show{opacity:1;transform:none;pointer-events:auto}
+.tail{transform-box:fill-box;transform-origin:0% 100%;animation:wag .28s ease-in-out infinite alternate}
+.dog.show .body{animation:hop 1.6s ease-in-out infinite}
+.bubble{transition:opacity .3s}
+@keyframes wag{from{transform:rotate(-18deg)}to{transform:rotate(22deg)}}
+@keyframes hop{0%,70%,100%{transform:translateY(0)}80%{transform:translateY(-8px)}}
+.hint{font:700 18px/1.3 "Baloo 2",system-ui,sans-serif;margin:4px 0 0;min-height:1.3em}
+.row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:10px}
+button{font:700 17px/1 "Baloo 2",system-ui,sans-serif;min-height:48px;padding:12px 22px;border-radius:999px;border:3px solid var(--ink);background:var(--cream);color:#2a1630;cursor:pointer;box-shadow:0 4px 0 var(--ink);transition:transform .1s,box-shadow .1s}
+button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+button:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+button.main{background:var(--pink);color:#fff}
+button[hidden]{display:none}
+.cardwrap{display:grid;justify-items:center;padding-top:0}
+.env{position:relative;width:min(100%,560px);margin-top:8px}
+.card{background:var(--paper);color:var(--ink);border:3px solid var(--ink);border-radius:20px;padding:clamp(22px,4vw,40px);box-shadow:8px 8px 0 var(--teal);transform:translateY(30px) scale(.96);opacity:0;transition:transform .7s cubic-bezier(.2,1.4,.4,1),opacity .5s}
+.card.show{transform:none;opacity:1}
+.card h2{font:800 clamp(30px,5vw,44px)/1.05 "Baloo 2",system-ui,sans-serif;margin:0 0 12px;color:var(--pink)}
+.card p{margin:0 0 14px;max-width:62ch}
+.card .sign{font:700 20px/1.2 "Baloo 2",system-ui,sans-serif;margin-top:18px;text-align:right}
+.wishes{list-style:none;padding:0;margin:8px 0 6px;display:grid;gap:10px}
+.wishes li{display:flex;gap:12px;align-items:flex-start}
+.wishes svg{flex:none;width:26px;height:26px;margin-top:1px}
+.quiz{margin-top:22px;padding-top:18px;border-top:3px dashed var(--soft);text-align:center}
+.quiz h3{font:800 24px/1.15 "Baloo 2",system-ui,sans-serif;margin:0 0 6px}
+.arena{position:relative;height:120px;margin-top:8px}
+.arena button{position:absolute;top:30px;transition:left .25s,top .25s}
+#yes{left:calc(50% - 120px)}#no{left:calc(50% + 20px)}
+#quizOut{font:700 18px/1.3 "Baloo 2",system-ui,sans-serif;min-height:1.3em;margin:4px 0 0}
+.locked{font-size:16px;color:var(--soft);text-align:center;margin:0}
+#confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+@media(prefers-reduced-motion:reduce){.flame,.tail,.dog.show .body{animation:none}.card{transition:none}.smoke.on{animation:none}}
+@media(max-width:600px){.sub{font-size:16px}.card{box-shadow:5px 5px 0 var(--teal)}}
+</style>
+</head>
+<body>
+<canvas id="confetti" aria-hidden="true"></canvas>
+
+<section class="band hero">
+  <h1>İyi ki doğdun <span class="name" id="who">Beroş!</span></h1>
+  <p class="sub">Bugün senin günün. Ama önce bir dilek tut ve mumları tek tek üfle.</p>
+
+  <div class="cake" role="img" aria-label="Beş mumlu doğum günü pastası ve köpek Jager">
+    <svg viewBox="-40 -12 480 380" id="cakeSvg">
+      <defs>
+        <linearGradient id="fl" x1="0" y1="1" x2="0" y2="0">
+          <stop offset="0" stop-color="#ff7a00"/><stop offset=".55" stop-color="#ffc400"/><stop offset="1" stop-color="#fff6b0"/>
+        </linearGradient>
+        <linearGradient id="tier" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="var(--pinkD)"/><stop offset=".35" stop-color="var(--pink)"/><stop offset="1" stop-color="var(--pinkD)"/>
+        </linearGradient>
+      </defs>
+      <!-- plate and shadow -->
+      <ellipse cx="200" cy="344" rx="186" ry="20" fill="#000" opacity=".12"/>
+      <ellipse cx="200" cy="334" rx="180" ry="22" fill="var(--cream)" stroke="#2a1630" stroke-width="4"/>
+      <!-- bottom tier -->
+      <rect x="50" y="230" width="300" height="100" rx="16" fill="url(#tier)" stroke="#2a1630" stroke-width="4"/>
+      <path d="M52 250 q25 22 50 0 q25 22 50 0 q25 22 50 0 q25 22 50 0 q25 22 50 0 q25 22 46 0 v-6 h-296z" fill="var(--cream)" stroke="#2a1630" stroke-width="3"/>
+      <g fill="var(--teal)" id="dotsB"></g>
+      <!-- top tier -->
+      <rect x="95" y="150" width="210" height="84" rx="14" fill="url(#tier)" stroke="#2a1630" stroke-width="4"/>
+      <path d="M97 168 q21 18 42 0 q21 18 42 0 q21 18 42 0 q21 18 42 0 q21 18 38 0 v-6 h-206z" fill="var(--cream)" stroke="#2a1630" stroke-width="3"/>
+      <g fill="#ffd23f" stroke="#2a1630" stroke-width="2" id="dotsT"></g>
+      <g id="candles"></g>
+      <!-- Jager: small black dog with white socks -->
+      <g class="dog" id="dog" role="button" tabindex="0" aria-label="Jager'i sev">
+        <g transform="translate(352 250)">
+          <ellipse cx="48" cy="98" rx="40" ry="7" fill="#000" opacity=".15"/>
+          <g class="body">
+            <path class="tail" d="M70 66 q14 -6 18 -30" fill="none" stroke="#18181c" stroke-width="8" stroke-linecap="round"/>
+            <ellipse cx="66" cy="84" rx="14" ry="11" fill="#18181c" stroke="var(--ink)" stroke-width="2"/>
+            <ellipse cx="50" cy="66" rx="26" ry="25" fill="#18181c" stroke="var(--ink)" stroke-width="2"/>
+            <ellipse cx="60" cy="93" rx="10" ry="5" fill="#fff" stroke="#2a1630" stroke-width="2"/>
+            <rect x="29" y="66" width="11" height="28" rx="5" fill="#18181c" stroke="var(--ink)" stroke-width="2"/>
+            <rect x="43" y="66" width="11" height="28" rx="5" fill="#18181c" stroke="var(--ink)" stroke-width="2"/>
+            <rect x="29" y="81" width="11" height="13" rx="5" fill="#fff" stroke="#2a1630" stroke-width="2"/>
+            <rect x="43" y="81" width="11" height="13" rx="5" fill="#fff" stroke="#2a1630" stroke-width="2"/>
+            <path d="M18 50 q16 10 30 2" fill="none" stroke="var(--teal)" stroke-width="5" stroke-linecap="round"/>
+            <circle cx="33" cy="58" r="4" fill="#ffd23f" stroke="#2a1630" stroke-width="1.5"/>
+            <circle cx="32" cy="32" r="20" fill="#18181c" stroke="var(--ink)" stroke-width="2"/>
+            <path d="M40 16 q14 2 14 22 q-9 -4 -15 -13z" fill="#0d0d10" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/>
+            <ellipse cx="15" cy="39" rx="12" ry="8.5" fill="#2a2a31"/>
+            <circle cx="5" cy="36" r="4.5" fill="#000"/>
+            <circle cx="3.6" cy="34.6" r="1.3" fill="#fff"/>
+            <path d="M11 45 q4 10 9 0z" fill="#ff6b8f" stroke="#2a1630" stroke-width="1.2"/>
+            <circle cx="26" cy="28" r="3.6" fill="#fff"/>
+            <circle cx="25.3" cy="28.4" r="2.3" fill="#111"/>
+            <circle cx="24.6" cy="27.4" r=".8" fill="#fff"/>
+            <path d="M20 22 q-12 2 -12 20 q8 -3 13 -12z" fill="#0d0d10" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M24 15 L34 -12 L44 14z" fill="var(--pink)" stroke="#2a1630" stroke-width="2.5" stroke-linejoin="round"/>
+            <circle cx="31" cy="4" r="2.2" fill="#ffd23f"/><circle cx="38" cy="8" r="2.2" fill="#ffd23f"/>
+            <circle cx="34" cy="-13" r="5" fill="#ffd23f" stroke="#2a1630" stroke-width="2"/>
+          </g>
+          <g class="bubble" id="bubble">
+            <rect id="bubRect" x="-58" y="-72" width="132" height="38" rx="14" fill="var(--cream)" stroke="#2a1630" stroke-width="3"/>
+            <path d="M8 -36 l6 14 l8 -15" fill="var(--cream)" stroke="#2a1630" stroke-width="3" stroke-linejoin="round"/>
+            <rect x="8" y="-38" width="15" height="5" fill="var(--cream)"/>
+            <text id="bark" x="8" y="-47" text-anchor="middle" font-family="'Baloo 2',sans-serif" font-weight="800" font-size="17" fill="#2a1630">Hav hav! 🐾</text>
+          </g>
+        </g>
+      </g>
+    </svg>
+  </div>
+
+  <p class="hint" id="hint" aria-live="polite">Alevlere dokun 👆 (5 mum kaldı)</p>
+  <div class="row">
+    <button class="main" id="mic" type="button" hidden>🎤 Mikrofona üfle</button>
+    <button id="song" type="button">🎵 Şarkıyı çal</button>
+    <button id="again" type="button" hidden>Mumları yeniden yak</button>
+  </div>
+</section>
+
+<section class="band cardwrap">
+  <p class="locked" id="locked">Mumlar sönünce burada sana bir mektup açılacak ✉️</p>
+  <div class="env">
+    <article class="card" id="card" aria-hidden="true">
+      <h2>Sevgili <span id="who2">Beroş</span>,</h2>
+      <p>Bir yaş daha büyüdün ama bence hâlâ tanıdığım en eğlenceli insansın. Gece yarısı sohbetlerimiz, sebepsiz kahkahalarımız ve “bir daha asla” deyip yine yaptığımız her şey için teşekkür ederim.</p>
+      <p>Yeni yaşında sana dileklerim:</p>
+      <ul class="wishes" id="wishes"></ul>
+      <p>Hep böyle kal, hep yanımda ol. Nice yaşlara, nice maceralara!</p>
+      <p class="sign">Seni çok seven Sude 💛</p>
+      <div class="quiz">
+        <h3>Son soru: Yaşlandığını kabul ediyor musun?</h3>
+        <div class="arena" id="arena">
+          <button class="main" id="yes" type="button">Evet 😌</button>
+          <button id="no" type="button">Asla! 🙅</button>
+        </div>
+        <p id="quizOut" aria-live="polite"></p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<script>
+{
+  // ---- Name: change DEFAULT_NAME, or add #Isim to the end of the link ----
+  const DEFAULT_NAME = 'Beroş';
+  let name = DEFAULT_NAME;
+  try { const h = decodeURIComponent(location.hash.slice(1)).replace(/[-_]/g,' ').trim(); if (h) name = h.slice(0,30); } catch(e) {}
+  document.getElementById('who').textContent = name + '!';
+  document.getElementById('who2').textContent = name;
+  document.title = 'İyi ki doğdun ' + name + '!';
+
+  // ---- Wishes list ----
+  const wishes = ['Bol kahkaha ve hiç bitmeyen enerji','Mezuniyet sonrası yeni hayatında, işinde ve tüm hayallerinde başarı','Gittiğin her yerde güzel insanlar','Bol bol Nuri ve damacana kokteyli 🍹','Jager\'le birlikte uzun, sağlıklı, bol patili ve bol kuyruk sallamalı yıllar 🐶','Ve tabii ki her yıl daha büyük bir pasta'];
+  const star = '<svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.5 7.1.7-5.4 4.7 1.6 7L12 17.3 5.8 20.9l1.6-7L2 9.2l7.1-.7z" fill="var(--teal)" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>';
+  const wl = document.getElementById('wishes');
+  wishes.forEach(w => { const li = document.createElement('li'); li.innerHTML = star; const s = document.createElement('span'); s.textContent = w; li.appendChild(s); wl.appendChild(li); });
+
+  // ---- Cake decorations ----
+  const ns = 'http://www.w3.org/2000/svg';
+  const mk = (tag, attrs, parent) => { const el = document.createElementNS(ns, tag); for (const k in attrs) el.setAttribute(k, attrs[k]); parent.appendChild(el); return el; };
+  const dB = document.getElementById('dotsB'), dT = document.getElementById('dotsT');
+  for (let i = 0; i < 9; i++) mk('circle', {cx: 80 + i * 30, cy: 296 + (i % 2) * 12, r: 6}, dB);
+  for (let i = 0; i < 6; i++) mk('circle', {cx: 122 + i * 31, cy: 205 + (i % 2) * 8, r: 5}, dT);
+
+  // ---- Candles ----
+  const cg = document.getElementById('candles');
+  const COLORS = ['#00a99d','#ffd23f','#7ad3ff','#ffffff','#00a99d'];
+  const xs = [125, 162, 200, 238, 275];
+  const flames = [];
+  xs.forEach((x, i) => {
+    const y = i % 2 ? 98 : 106;
+    const h = 152 - y;
+    mk('rect', {x: x - 7, y, width: 14, height: h, rx: 4, fill: COLORS[i], stroke: '#2a1630', 'stroke-width': 3}, cg);
+    for (let k = 0; k < 3; k++) mk('rect', {x: x - 7, y: y + 8 + k * 14, width: 14, height: 5, fill: '#ff4f8b', opacity: .8}, cg);
+    mk('line', {x1: x, y1: y, x2: x, y2: y - 8, stroke: '#2a1630', 'stroke-width': 3, 'stroke-linecap': 'round'}, cg);
+    const smoke = mk('path', {d: `M${x} ${y-10} q-6 -10 0 -20 q6 -10 0 -20`, fill: 'none', stroke: '#9a8f99', 'stroke-width': 3, 'stroke-linecap': 'round', class: 'smoke'}, cg);
+    const f = mk('g', {class: 'flame', tabindex: 0, role: 'button', 'aria-label': (i + 1) + '. mumu üfle'}, cg);
+    mk('circle', {cx: x, cy: y - 22, r: 22, fill: 'transparent'}, f); // bigger tap target
+    mk('path', {d: `M${x} ${y-40} C${x+14} ${y-24} ${x+10} ${y-8} ${x} ${y-8} C${x-10} ${y-8} ${x-14} ${y-24} ${x} ${y-40}Z`, fill: 'url(#fl)', stroke: '#e86a00', 'stroke-width': 1.5}, f);
+    flames.push({f, smoke, out: false});
+  });
+
+  const hint = document.getElementById('hint');
+  const card = document.getElementById('card');
+  const locked = document.getElementById('locked');
+  const again = document.getElementById('again');
+
+  let tricked = false, done = false;
+  const blow = (c) => {
+    if (c.out) return;
+    c.out = true;
+    c.f.classList.add('out');
+    c.smoke.classList.remove('on'); void c.smoke.getBBox(); c.smoke.classList.add('on');
+    puff();
+    const left = flames.filter(x => !x.out).length;
+    if (left) { hint.textContent = `Harika! ${left} mum kaldı`; return; }
+    if (!tricked) {
+      tricked = true;
+      hint.textContent = 'Tamam, bitti galiba…';
+      setTimeout(() => {
+        const t = flames[2]; t.out = false; t.f.classList.remove('out'); t.smoke.classList.remove('on');
+        hint.textContent = 'Hah! Şakacı mum 😈 Ciğerlerine güveniyorsan bir daha üfle!';
+      }, 1100);
+      return;
+    }
+    finish();
+  };
+  flames.forEach(c => {
+    c.f.addEventListener('click', () => blow(c));
+    c.f.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); blow(c); } });
+  });
+
+  const finish = () => {
+    done = true;
+    dogEl.classList.add('show');
+    hint.textContent = 'Dileğin kabul olsun! 🎉 Aşağıda seni bir mektup bekliyor';
+    again.hidden = false;
+    locked.hidden = true;
+    card.setAttribute('aria-hidden', 'false');
+    card.classList.add('show');
+    burst();
+    setTimeout(() => card.scrollIntoView({behavior: 'smooth', block: 'center'}), 900);
+  };
+
+  again.addEventListener('click', () => {
+    tricked = false; done = false;
+    dogEl.classList.remove('show');
+    flames.forEach(c => { c.out = false; c.f.classList.remove('out'); c.smoke.classList.remove('on'); });
+    hint.textContent = 'Alevlere dokun 👆 (5 mum kaldı)';
+    again.hidden = true;
+    if (canMic) { micBtn.hidden = false; micBtn.textContent = '🎤 Mikrofona üfle'; }
+    window.scrollTo({top: 0, behavior: 'smooth'});
+  });
+
+  // ---- Microphone blow detection ----
+  // Works on normal HTTPS hosting (e.g. GitHub Pages). Inside sandboxed viewers it fails and tapping stays.
+  const micBtn = document.getElementById('mic');
+  const canMic = !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia);
+  if (canMic) micBtn.hidden = false;
+  let micOn = false, cooldown = 0;
+  micBtn.addEventListener('click', async () => {
+    if (micOn) return;
+    let stream;
+    try {
+      stream = await navigator.mediaDevices.getUserMedia({audio: {echoCancellation: false, noiseSuppression: false, autoGainControl: false}});
+    } catch (e) {
+      micBtn.hidden = true;
+      hint.textContent = 'Mikrofon açılamadı 🙈 Alevlere dokunarak üfle!';
+      return;
+    }
+    const a = ctx(); if (!a) return;
+    micOn = true;
+    micBtn.textContent = '🎤 Dinliyorum… üfle!';
+    hint.textContent = 'Telefonun mikrofonuna doğru güçlüce üfle 💨';
+    const src = a.createMediaStreamSource(stream);
+    const an = a.createAnalyser(); an.fftSize = 1024;
+    src.connect(an);
+    const buf = new Float32Array(an.fftSize);
+    let base = 0, frames = 0, loud = 0;
+    const listen = () => {
+      an.getFloatTimeDomainData(buf);
+      let sum = 0; for (let i = 0; i < buf.length; i++) sum += buf[i] * buf[i];
+      const rms = Math.sqrt(sum / buf.length);
+      if (frames < 30) { base += rms / 30; frames++; }          // ~0.5 s calibration of room noise
+      else {
+        const thr = Math.max(0.07, base * 4);
+        loud = rms > thr ? loud + 1 : 0;
+        const now = performance.now();
+        if (loud >= 4 && now > cooldown && !playing) {            // sustained loud noise = a blow
+          const lit = flames.filter(c => !c.out);
+          if (lit.length) { blow(lit[Math.floor(Math.random() * lit.length)]); cooldown = now + 450; }
+          loud = 0;
+        }
+      }
+      if (!done) requestAnimationFrame(listen);
+      else { stream.getTracks().forEach(t => t.stop()); micOn = false; micBtn.hidden = true; }
+    };
+    requestAnimationFrame(listen);
+  });
+
+  // ---- Jager ----
+  const dogEl = document.getElementById('dog'), barkTxt = document.getElementById('bark');
+  const barks = ['Hav hav! 🐾','İyi ki doğdun babam!','Pastadan bana da? 🥺','Jager onaylıyor ✅','Bir mama da bana!','Hav! Seni seviyorum'];
+  let bi = 0;
+  const bubRect = document.getElementById('bubRect');
+  const fitBubble = () => {
+    let w = 132;
+    try { w = Math.max(110, barkTxt.getComputedTextLength() + 28); } catch (e) {}
+    const right = 80;                       // keep the bubble inside the drawing
+    const x = Math.min(8 - w / 2, right - w);
+    bubRect.setAttribute('x', x); bubRect.setAttribute('width', w);
+    barkTxt.setAttribute('x', x + w / 2);
+  };
+  document.fonts && document.fonts.ready.then(fitBubble);
+  const bark = () => {
+    if (!dogEl.classList.contains('show')) return;
+    bi = (bi + 1) % barks.length;
+    barkTxt.textContent = barks[bi];
+    fitBubble();
+    const a = ctx(); if (!a) return;
+    [0, .18].forEach(d => {
+      const t = a.currentTime + d, o = a.createOscillator(), g = a.createGain();
+      o.type = 'sawtooth'; o.frequency.setValueAtTime(520, t); o.frequency.exponentialRampToValueAtTime(260, t + .12);
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.15, t + .01); g.gain.exponentialRampToValueAtTime(.001, t + .14);
+      o.connect(g).connect(a.destination); o.start(t); o.stop(t + .16);
+    });
+  };
+  dogEl.addEventListener('click', bark);
+  dogEl.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); bark(); } });
+
+  // ---- Runaway "no" button ----
+  const arena = document.getElementById('arena'), no = document.getElementById('no'), yes = document.getElementById('yes'), qo = document.getElementById('quizOut');
+  const jokes = ['Kaçamazsın 😂','Yaş bir sayıdır… ama artık daha büyük bir sayı','Bu buton senden hızlı 🏃','Kabullenmek ilk adımdır','Hâlâ mı deniyorsun? 😄'];
+  let tries = 0;
+  const run = (e) => {
+    if (e) e.preventDefault();
+    const W = arena.clientWidth - no.offsetWidth, H = arena.clientHeight - no.offsetHeight;
+    let x, y, n = 0;
+    do { x = Math.random() * W; y = Math.random() * H; n++; }
+    while (n < 20 && Math.abs(x - yes.offsetLeft) < no.offsetWidth + 10 && Math.abs(y - yes.offsetTop) < 50);
+    no.style.left = x + 'px'; no.style.top = y + 'px';
+    qo.textContent = jokes[tries++ % jokes.length];
+  };
+  no.addEventListener('pointerenter', run);
+  no.addEventListener('pointerdown', run);
+  no.addEventListener('click', run);
+  yes.addEventListener('click', () => { qo.textContent = 'Aferin! Olgunluk sana çok yakıştı 😎 (Yine de içindeki çocuğu kaybetme)'; burst(); });
+
+  // ---- Sound (Web Audio, starts only from a click) ----
+  let ac = null;
+  const ctx = () => { try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === 'suspended') ac.resume(); } catch(e) { ac = null; } return ac; };
+  const tone = (freq, t0, dur, type = 'triangle', vol = .18) => {
+    const a = ac; if (!a) return;
+    const o = a.createOscillator(), g = a.createGain();
+    o.type = type; o.frequency.value = freq;
+    g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(vol, t0 + .02); g.gain.exponentialRampToValueAtTime(.001, t0 + dur);
+    o.connect(g).connect(a.destination); o.start(t0); o.stop(t0 + dur + .05);
+  };
+  const puff = () => {
+    const a = ctx(); if (!a) return;
+    const len = a.sampleRate * .25, buf = a.createBuffer(1, len, a.sampleRate), d = buf.getChannelData(0);
+    for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / len);
+    const s = a.createBufferSource(), g = a.createGain(), fl = a.createBiquadFilter();
+    fl.type = 'lowpass'; fl.frequency.value = 900; g.gain.value = .25;
+    s.buffer = buf; s.connect(fl).connect(g).connect(a.destination); s.start();
+  };
+  // "Happy Birthday" melody (public domain): [semitones from C4, beats]
+  const song = [[7,.75],[7,.25],[9,1],[7,1],[12,1],[11,2],[7,.75],[7,.25],[9,1],[7,1],[14,1],[12,2],[7,.75],[7,.25],[19,1],[16,1],[12,1],[11,1],[9,2],[17,.75],[17,.25],[16,1],[12,1],[14,1],[12,2]];
+  const songBtn = document.getElementById('song');
+  let playing = false;
+  songBtn.addEventListener('click', () => {
+    if (playing || !ctx()) return;
+    playing = true; songBtn.textContent = '🎵 Çalıyor…';
+    const beat = .42; let t = ac.currentTime + .05;
+    song.forEach(([n, b]) => { tone(261.63 * 2 ** (n / 12), t, b * beat * .95); t += b * beat; });
+    setTimeout(() => { playing = false; songBtn.textContent = '🎵 Tekrar çal'; }, (t - ac.currentTime) * 1000);
+  });
+
+  // ---- Confetti ----
+  const cv = document.getElementById('confetti'), cx2 = cv.getContext('2d');
+  let parts = [], raf = 0;
+  const size = () => { cv.width = innerWidth * devicePixelRatio; cv.height = innerHeight * devicePixelRatio; };
+  const ro = new ResizeObserver(size); ro.observe(document.body);
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const burst = () => {
+    if (reduce) return;
+    const cols = ['#ff4f8b','#00a99d','#ffd23f','#7ad3ff','#ffffff','#ff7a00'];
+    for (let i = 0; i < 180; i++) parts.push({
+      x: innerWidth / 2 + (Math.random() - .5) * 120, y: innerHeight * .45,
+      vx: (Math.random() - .5) * 14, vy: -Math.random() * 14 - 4,
+      r: Math.random() * Math.PI, vr: (Math.random() - .5) * .3,
+      w: 6 + Math.random() * 8, h: 4 + Math.random() * 6, c: cols[i % cols.length], life: 0
+    });
+    if (!raf) raf = requestAnimationFrame(step);
+  };
+  const step = () => {
+    const dpr = devicePixelRatio;
+    cx2.clearRect(0, 0, cv.width, cv.height);
+    parts.forEach(p => {
+      p.vy += .32; p.vx *= .99; p.x += p.vx; p.y += p.vy; p.r += p.vr; p.life++;
+      cx2.save(); cx2.translate(p.x * dpr, p.y * dpr); cx2.rotate(p.r);
+      cx2.fillStyle = p.c; cx2.fillRect(-p.w * dpr / 2, -p.h * dpr / 2, p.w * dpr, p.h * dpr); cx2.restore();
+    });
+    parts = parts.filter(p => p.y < innerHeight + 40 && p.life < 400);
+    raf = parts.length ? requestAnimationFrame(step) : 0;
+    if (!raf) cx2.clearRect(0, 0, cv.width, cv.height);
+  };
+}
+</script>
+</body>
+</html>
